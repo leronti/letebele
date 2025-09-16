@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gear Up Sports | Your Victory Starts Here</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #025487ff, #fdbb2d);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 17px;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+         
+        nav ul li a.active {
+            color: #ffcc00;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+
+     /* Hero Section */
+        .hero {
+            background: url('15.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: #333;
+            padding: 14px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn:hover {
+            background: #ffd633;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #1a2a6c;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #fdbb2d;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .category-content {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .category-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #1a2a6c;
+        }
+        
+        /* Featured Products */
+        .featured {
+            background: #1a2a6c;
+            padding: 80px 0;
+            color: white;
+        }
+        
+        .featured .section-title {
+            color: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .product-content p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffcc00;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: #f0f2f5;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a2a6c;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0d1b4c;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            color: white;
+            font-size: 20px;
+            margin-right: 15px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #ffcc00;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+      
+        
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="scrollToSection('hero')">
+                    <i class="fas fa-dumbbell"></i>
+                    GEAR UP SPORTS
+                </div>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home" class="active" onclick="handleNavClick('home')">Home</a></li>
+                        <li><a href="#shop" onclick="handleNavClick('shop')">Shop</a></li>
+                        <li><a href="#categories" onclick="handleNavClick('categories')">Categories</a></li>
+                        <li><a href="#featured" onclick="handleNavClick('featured')">Featured</a></li>
+                        <li><a href="#contact" onclick="handleNavClick('contact')">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+   
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>YOUR VICTORY STARTS HERE</h1>
+            <p>Premium sports gear for champions. Elevate your performance with our expertly crafted equipment.</p>
+            <button class="btn" onclick="scrollToSection('shop')">SHOP NOW</button>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">SPORTS CATEGORIES</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="scrollToSection('shop')">
+                    <div class="category-img" style="background-image: url('2.jpg');"></div>
+                    <div class="category-content">
+                        <h3>Fitness & Training</h3>
+                        <p>Everything for your workout routine</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="scrollToSection('shop')">
+                    <div class="category-img" style="background-image: url('6.jpg');"></div>
+                    <div class="category-content">
+                        <h3>Team Sports</h3>
+                        <p>Gear for soccer, basketball, and more</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="scrollToSection('shop')">
+                    <div class="category-img" style="background-image: url('11.jpg');"></div>
+                    <div class="category-content">
+                        <h3>Outdoor Adventures</h3>
+                        <p>Hiking, camping, and exploration gear</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="featured" id="featured">
+        <div class="container">
+            <h2 class="section-title">FEATURED PRODUCTS</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('8.jpg');"></div>
+                    <div class="product-content">
+                        <h3>Pro Running Shoes</h3>
+                        <p>Lightweight and responsive for peak performance</p>
+                        <div class="price">M129.99</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('9.jpg');"></div>
+                    <div class="product-content">
+                        <h3>Basketball Elite</h3>
+                        <p>Official game ball with superior grip</p>
+                        <div class="price">M64.99</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('4.jpg');"></div>
+                    <div class="product-content">
+                        <h3>Training Weights Set</h3>
+                        <p>Adjustable dumbbells for home gym</p>
+                        <div class="price">M199.99</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('10.JPG');"></div>
+                    <div class="product-content">
+                        <h3>Ultra-Dry Sports Jacket</h3>
+                        <p>Waterproof and breathable for all conditions</p>
+                        <div class="price">M89.99</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="categories" id="shop">
+        <div class="container">
+            <h2 class="section-title">SHOP OUR COLLECTION</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('1.jpg');"></div>
+                    <div class="category-content">
+                        <h3>Footwear</h3>
+                        <p>Running, training, and sports shoes</p>
+                        <button class="btn" style="margin-top: 10px;">View Collection</button>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('5.jpg');"></div>
+                    <div class="category-content">
+                        <h3>Apparel</h3>
+                        <p>Performance clothing for all sports</p>
+                        <button class="btn" style="margin-top: 10px;">View Collection</button>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('4.jpg');"></div>
+                    <div class="category-content">
+                        <h3>Equipment</h3>
+                        <p>Balls, rackets, and training gear</p>
+                        <button class="btn" style="margin-top: 10px;">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">CONTACT US</h2>
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="How can we help you?"></textarea>
+                </div>
+                <button class="btn">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Gear Up Sports has been providing quality sports equipment to athletes of all levels since 2005. Our mission is to help you perform at your best.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Store Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Katlehong, Maseru City</p>
+                    <p><i class="fas fa-phone"></i> +266 63429778</p>
+                    <p><i class="fas fa-envelope"></i> lerontimakhale@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#home" onclick="handleNavClick('home')">Home</a></p>
+                    <p><a href="#shop" onclick="handleNavClick('shop')">Shop</a></p>
+                    <p><a href="#categories" onclick="handleNavClick('categories')">Categories</a></p>
+                    <p><a href="#contact" onclick="handleNavClick('contact')">Contact</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Gear Up Sports. All rights reserved. | Your Victory Starts Here</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
